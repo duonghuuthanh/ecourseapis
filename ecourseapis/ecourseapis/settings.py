@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 from django.conf.global_settings import AUTH_USER_MODEL
 
@@ -26,9 +27,26 @@ MEDIA_ROOT = '%s/courses/static/' % BASE_DIR
 SECRET_KEY = 'django-insecure-tqtzos!qd(%vm405g#7!jl54642ok%0_5(+976l4sk8l6v8gee'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+RENDER_EXTERNAL_HOSTNAME = os.environ.get(
+    'RENDER_EXTERNAL_HOSTNAME'
+)
+
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://ecourseapis.onrender.com',
+]
+
+SECURE_PROXY_SSL_HEADER = (
+    'HTTP_X_FORWARDED_PROTO',
+    'https'
+)
 
 
 # Application definition
@@ -51,9 +69,14 @@ INSTALLED_APPS = [
 
 CKEDITOR_UPLOAD_PATH = "ckeditors/lessons/"
 
+STATIC_URL = 'static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -99,14 +122,15 @@ cloudinary.config(
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-
+#mysql://u_ldbyc3b8hl:DcswXXUUTMKoOd4JWpmmu9B26XIkBH1q@coursedb-e1vydz.db.enzonic.com:3306/main?ssl-mode=REQUIRED
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'coursedb',
-        'USER': 'root',
-        'PASSWORD': 'root',
-        'HOST': '' # mặc định localhost
+        'NAME': 'main',
+        'USER': 'u_ldbyc3b8hl',
+        'PASSWORD': 'DcswXXUUTMKoOd4JWpmmu9B26XIkBH1q',
+        'HOST': 'coursedb-e1vydz.db.enzonic.com',
+        'PORT': 3306,
     }
 }
 
@@ -146,12 +170,6 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 
 USE_TZ = True
-
-
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/6.1/howto/static-files/
-
-STATIC_URL = 'static/'
 
 
 # Email

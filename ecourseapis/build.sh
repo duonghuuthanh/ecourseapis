@@ -105,6 +105,3 @@ Comment.objects.create(lesson=l1, user=u2, content='Great content')
 Comment.objects.create(lesson=l1, user=u1, content='Thanks for sharing')
 
 EOF
-
-echo "=== Chạy server Django ==="
-python manage.py runserver
