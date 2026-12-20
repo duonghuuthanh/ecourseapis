@@ -34,7 +34,7 @@ class CourseViewSet(viewsets.ViewSet, generics.ListAPIView):
 
     @action(methods=['get'], url_path='lessons', detail=True)
     def get_lessons(self, request, pk):
-        lessons = self.get_object().lesson_set.filter(active=True)
+        lessons = self.get_object().lesson_set.filter(active=True).order_by('-id')
 
         return Response(serializers.LessonSerializer(lessons, many=True).data)
 
@@ -62,7 +62,7 @@ class LessonViewSet(viewsets.ViewSet, generics.RetrieveAPIView):
 
             return Response(serializers.CommentSerializer(c).data, status=status.HTTP_201_CREATED)
 
-        comments = self.get_object().comment_set.select_related('user').filter(active=True)
+        comments = self.get_object().comment_set.select_related('user').filter(active=True).order_by('-id')
 
         p = paginators.CommentPaginator()
         page = p.paginate_queryset(comments, request)
