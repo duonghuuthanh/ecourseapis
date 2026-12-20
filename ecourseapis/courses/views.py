@@ -11,13 +11,12 @@ class CategoryViewSet(viewsets.ViewSet, generics.ListAPIView):
 
 
 class CourseViewSet(viewsets.ViewSet, generics.ListAPIView):
-    queryset = Course.objects.filter(active=True)
+    queryset = Course.objects.filter(active=True).order_by('-id')
     serializer_class = serializers.CourseSerializer
     pagination_class = paginators.CoursePaginator
     filter_backends = [filters.SearchFilter]
     search_fields =['subject', '=category__id']
     ordering_fields =['-subject']
-    ordering = ['-id']
 
     def get_queryset(self):
         query = self.queryset
