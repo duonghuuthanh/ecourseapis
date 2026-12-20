@@ -16,6 +16,8 @@ class CourseViewSet(viewsets.ViewSet, generics.ListAPIView):
     pagination_class = paginators.CoursePaginator
     filter_backends = [filters.SearchFilter]
     search_fields =['subject', '=category__id']
+    ordering_fields =['-subject']
+    ordering = ['-id']
 
     def get_queryset(self):
         query = self.queryset
