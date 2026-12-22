@@ -48,6 +48,28 @@ SECURE_PROXY_SSL_HEADER = (
     'https'
 )
 
+SWAGGER_SETTINGS = {
+    "USE_SESSION_AUTH": False,
+    "PERSIST_AUTH": True,
+    "SECURITY_DEFINITIONS": {
+        "OAuth2": {
+            "type": "oauth2",
+            "flow": "password",
+            "tokenUrl": "https://ecourseapis.onrender.com/o/token/",
+            "scopes": {
+                "read": "Đọc dữ liệu",
+                "write": "Ghi dữ liệu",
+            },
+        }
+    },
+    "OAUTH2_CONFIG": {
+        "clientId": "F7khwjN7FG47LI7cwrybeGBsEW7Q3onUplVI5rYw",
+        "clientSecret": "Vik6cDrFvAoH7IAmt5cw5i7CzVo8MZ7SF7Ch0shBTgkL0Um3XGNN1QTzdLnOad43J4qXAJRtw4cMXSEIs6WCARtD9pbOTnVOuljY4cKiHVjxlWKHsHRuzr6f9EzUZFgJ",
+        "appName": "MyCourseApp",
+    },
+}
+
+
 
 # Application definition
 
