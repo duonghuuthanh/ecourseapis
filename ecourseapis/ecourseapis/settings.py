@@ -161,7 +161,7 @@ pymysql.install_as_MySQLdb()
 
 AUTH_USER_MODEL = 'courses.User'
 
-OAUTH2_PROVIDER = { 'OAUTH2_BACKEND_CLASS': 'oauth2_provider.oauth2_backends.JSONOAuthLibCore' }
+OAUTH2_PROVIDER = { 'OAUTH2_BACKEND_CLASS': 'courses.oauth2_backends.HybridOAuthLibCore' }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -202,6 +202,3 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
-
-CLIENT_ID = 'mzvq6IstjnvPgWs5lWbhL8NeosdJcEs7SCFluWYc'
-CLIENT_SECRET = '73eCNpXZKi0mXZpzuaKiPMSSgsyZY0TNK0J5uHVbJxBBkOjQ7VenJkAW1gdXBjEaH7OAfdJ2pmuTviJwPfyQqGSigxcYxvlpHesjRNj4tk044qiX5J2CMsr1Sxzar2gT'
